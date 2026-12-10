@@ -176,3 +176,25 @@ results/       outputs (csv/json)
 research/      papers/
 data/          parquet cache (git-ignored)
 ```
+
+## Daily log
+
+### 2026-12-11 — summary
+1. Restructured the repo (`ps/`, `experiments/`, `results/`). Fixed a lookahead bug (`bfill`) that leaked future data into 12 indicator columns. Built statistics tools and checked them on pure-noise data.
+2. Market selection: NSE cash equities are primary, **gold** (MCX Petal/Guinea or a Gold ETF) is the second instrument, and crypto is research-only. Ruled out Nifty futures (capital), option buying/selling (no edge after costs), and offshore forex/USD-INR/US derivatives (illegal or restricted). The cheapest automation setup costs about ₹350–3,350/yr.
+3. Disproved: all 241 indicators on 15m crypto (0 of 964 tests survive), crypto time-of-day/autocorrelation effects, BTC/commodity trend-following, and the Nifty option-selling premium. A survivorship-biased momentum "pass" was exposed as fake.
+4. Found on survivorship-free NSE data (2012–26, 4,094 stocks incl. delisted): momentum and 52-week-high edges exist **only where institutions can't trade** (₹1–10 cr/day stocks). A monthly top-10 rule passes the gate 3/4: 20.5% CAGR out of sample vs Nifty 11.7% (1.75×), with caveats.
+
+## What remains to be done
+1. **Regime filter** on the small-cap momentum book (e.g. go to cash when the ₹1–10 cr bucket is below its 200d average). Keep it only if it fixes the failed Monte Carlo test and the 2018/2022 drawdowns.
+2. **Combine stocks + gold** (e.g. 70/30) and re-run the gate on the combined portfolio. Gold's zero correlation should cut drawdown and P(loss).
+3. **Robustness:** realistic delisting returns, ASM/GSM/T2T and circuit-lock filters, and a deflated Sharpe for the hypotheses tried.
+4. **Decide the gate rules:** add "point-in-time data only" as a hard rule and make 2× benchmark a target, not a gate (your call).
+5. **Broker account:** open Angel One or Fyers (free API + data), sign the NSE "tech-savvy" undertaking, set up a static IP (Oracle free VM or ISP static IP).
+6. **Paper-trade** the monthly stock book and the gold sleeve for 2–3 months. Compare live fills and slippage to the backtest's cost assumptions.
+7. **15m NSE intraday research:** pull 5 years of 15m history via the broker API and run the same significance pipeline cross-sectionally on the small-trader bucket.
+8. **Execution system:** Nautilus adapter for the broker, order lifecycle (rejects, partial fills, circuit-locked orders, unfilled "fake" orders), and reconciliation with the broker's positions.
+9. **Risk, trade and entry/exit management:** position sizing (volatility clustering is the one robust crypto fact), max drawdown kill-switch, per-stock caps, rebalance-day rules.
+10. **Phone dashboard:** Telegram bot showing positions/P&L, with a halt button and live parameter changes.
+11. **Go live small** (₹25–50k) only after paper results match the backtest. Scale toward ₹1L and beyond as live performance confirms.
+12. **Crypto (later):** revisit only after a CA confirms the tax treatment. Use it as a 24×7 research venue for execution testing.
