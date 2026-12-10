@@ -1,6 +1,69 @@
-# Work done — 2026-12-11 (revision 2: bias check + costs + validation)
+# Work done — 2026-12-11 (revision 3: which stocks + second instrument)
 
 **Today's objective (README):** pick the market(s) to trade. Constraints: ₹1 lakh, no salary slip, no dual citizenship, nothing hard to get.
+
+## 0. Latest answers (revision 3)
+
+### Which stocks should a small trader trade? → NSE stocks with ₹1–10 cr/day traded value, ranked by momentum
+**Hypothesis (capacity edge):** a ₹5,000 cr fund can't build a meaningful position in a stock that trades ₹1–10 cr a day without moving the price. A ₹10k position is <1% of one day's volume. So anomalies institutions would normally arbitrage away should survive in this zone. This is the only structural advantage a small trader has over institutions. Speed, information and cost advantages all belong to them.
+
+**Data:** NSE bhavcopy 2012–2026, every EQ stock, **including delisted ones (survivorship-free)**. 4,094 stocks, 3,685 days. Corporate-action-adjusted returns via NSE's `prevclose`. Costs = delivery charges + bid-ask spread estimated from high/low (Abdi-Ranaldo). (`experiments/07`, `08`)
+
+| Hypothesis (published) | Institutional (>₹100 cr/day) | Mid (₹10–100 cr) | **Small-trader (₹1–10 cr)** |
+|---|---|---|---|
+| 12-1m momentum (Jegadeesh-Titman 1993; stronger with low coverage, Hong-Lim-Stein 2000) | 0.59%/mo, t 1.0 ✗ | 1.40%/mo, t 3.3 | **1.69%/mo, t 4.3, both halves ✓** |
+| Near 52-week high (George-Hwang 2004) | t 0.5 ✗ | t 2.7 ✓ | **t 3.5, both halves ✓** |
+| 1-month reversal (Jegadeesh 1990) | ✗ | ✗ | **Opposite:** recent losers keep losing. Never buy dips here. |
+| Low volatility (Blitz-van Vliet 2007) | ✗ | ✗ | ✗ |
+| Volume shock (Gervais et al. 2001) | ✗ | ✗ | spread t 3.2, but long-only after costs ≈ 0 ✗ |
+
+The momentum and 52-week-high edges **grow as liquidity falls**: not significant where institutions trade, significant where they can't. That's exactly what the capacity hypothesis predicts. Small-trader minus institutional, 52-week high: +13%/yr, t 3.7.
+
+**Deployable rule → README gate** (`experiments/08`): each month hold the top-10 stocks by (momentum rank + 52w-high rank) from the ₹1–10 cr bucket, price ≥ ₹10. Keep a holding while it's in the top 30%. ₹10k per stock, all costs included.
+
+| Test | Result | Pass |
+|---|---|---|
+| OOS 2020–26 | 20.5% CAGR, Sharpe 0.82, max DD −33% | ✅ |
+| Walk-forward (N chosen yearly) | 19.1% CAGR, positive 8/10 years | ✅ |
+| Monte Carlo (block bootstrap, 1y) | P(loss) 25%, 5th pct −22% | ❌ |
+| Cross-asset (same rules, ₹10–100 cr bucket) | 26% CAGR, Sharpe 1.08 | ✅ |
+| **Gate** | **3/4 → valid** | ✅ |
+| Benchmark | OOS **1.75× Nifty 50** (20.5% vs 11.7%), not 2× | ⚠️ |
+
+**Honest caveats:**
+1. Excess over simply holding *all* ₹1–10 cr stocks is +9.1%/yr with t 1.9, which is borderline. Part of the return is the small-cap premium itself.
+2. 2021 (+130%) is a big contributor. The last 3 years were weak (+11%, +1%, +7%).
+3. Delisted stocks are assumed to exit flat, which is optimistic.
+4. STCG 20% applies (monthly turnover).
+5. Small-cap-specific risks: ASM/GSM surveillance (100% margin, trade-to-trade), lower-circuit lock-ins and pump-and-dump names.
+6. I tested 5 hypotheses and kept 2, but both were chosen in advance from the literature.
+
+**Verdict:** the best evidence-backed stock edge found, and it fits ₹1 lakh. **Paper-trade or run small** before scaling. Next improvement to test: a regime filter (e.g. go to cash when the small-cap bucket is below its 200d average) aimed at the 2018/2022 drawdowns. Keep it only if it improves the gate.
+
+### Second instrument (non-crypto) → **Gold** (MCX Gold Petal/Guinea, or a Gold ETF on NSE)
+Tested in INR, 2008–2026 (`experiments/06`):
+
+| | CAGR | Sharpe | Max DD | Corr w/ Nifty | Avg return in Nifty's worst 5% months |
+|---|---|---|---|---|---|
+| **Gold (INR)** | **13.2%** | **0.72** | −33% | **−0.02** | **+3.5%** |
+| Silver (INR) | 10.7% | 0.47 | −65% | 0.10 | −2.9% |
+| Crude (INR) | 3.7% | 0.31 | −90% | 0.11 | −0.1% |
+| EUR-USD | −1.6% | −0.08 | −40% | 0.12 | −1.0% |
+| Nifty 50 (price) | 7.9% | 0.48 | −60% | — | −13.1% |
+
+**Why gold:**
+- **Positive drift:** global gold plus structural INR depreciation. t 3.1 in the recent half.
+- **Zero correlation with stocks** and it **pays off in equity crashes**, so it offsets the small-cap momentum book's worst months.
+- **Most liquid small contract on MCX** (Gold Petal 1g, Guinea 8g).
+- **Gold ETFs** (e.g. GOLDBEES) trade in the cash segment **with no STT** and need no F&O activation.
+
+**Why not the others:**
+- **Crude:** no drift, a 90% drawdown, and no trend edge.
+- **Silver:** a noisier version of gold.
+- **Forex:** cross pairs are legal without exposure, but NSE currency turnover has collapsed (~₹5k cr/day) and EUR-USD shows nothing.
+- **Trend-following** on gold, silver and crude, even as a portfolio, is **not significant** (needs 50+ markets).
+
+**Honest caveat:** gold's edge is a *risk premium and diversifier*, not an advantage over institutions. Nobody small has an edge in gold. Use it as the stabilising sleeve (e.g. 20–30% of capital), traded with simple rules. Don't expect alpha.
 
 ## 1. Was the crypto pick biased? Partly, yes
 - **Process bias:** free 15m crypto history (and your MultiStrategyGenerator's BTC/ETH data) made crypto the most-tested venue. Indian markets got only a daily trend test, and the NSE cash segment wasn't evaluated at all.
@@ -88,7 +151,9 @@ Latency: 15m bars don't need co-location. Mumbai-region hosting (~1–5 ms to th
 | 5 | Cost model (variable + fixed + tax) | ✅ `ps/costs.py` |
 | 6 | Market facts: crypto, Indian VRP, NSE momentum | ✅ `results/market_facts.csv`, `results/india_markets.json` |
 | 7 | Indicator significance on crypto | ✅ Done: **0/964 survive** |
-| 8 | **Next:** open an Angel One or Fyers account → pull free 15m NSE history; build point-in-time Nifty 500 membership (NSE publishes index changes) | ⬜ |
+| 7b | Survivorship-free NSE panel (bhavcopy 2012–26) + small-trader stock hypotheses + deployable gate | ✅ `experiments/07`, `08`: **momentum + 52w-high in the ₹1–10 cr bucket passes 3/4** |
+| 7c | Second instrument (gold/silver/crude/forex) | ✅ `experiments/06`: **Gold** |
+| 8 | **Next:** regime filter on the small-cap momentum book; open an Angel One or Fyers account → paper-trade it monthly; 15m NSE history for intraday work | ⬜ |
 | 9 | Re-run `02`-style indicator significance on NSE intraday (cross-sectional, ~500 stocks) | ⬜ |
 | 10 | Add a "point-in-time data" precondition to the gate; make 2× benchmark a target, not a gate | ⬜ (decision needed from you) |
 | 11 | Regime detection: kept only if it improves gate results | ⬜ |
@@ -106,7 +171,7 @@ Latency: 15m bars don't need co-location. Mumbai-region hosting (~1–5 ms to th
 ## Repo layout
 ```
 ps/            data.py · features.py · stats.py · backtest.py · costs.py
-experiments/   00_validate_tools · 01_lookahead_audit · 02_indicator_significance · 03_market_facts · 04_strategy_validation · 05_india_markets
+experiments/   00_validate_tools · 01_lookahead_audit · 02_indicator_significance · 03_market_facts · 04_strategy_validation · 05_india_markets · 06_second_instrument · 07_small_trader_stocks · 08_small_cap_momentum_gate
 results/       outputs (csv/json)
 research/      papers/
 data/          parquet cache (git-ignored)

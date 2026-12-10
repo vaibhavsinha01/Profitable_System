@@ -1,0 +1,67 @@
+{
+  "oos": {
+    "N": 10,
+    "cagr": 0.205,
+    "sharpe": 0.82,
+    "max_dd": -0.332,
+    "months": 83,
+    "pass": true
+  },
+  "walk_forward": {
+    "cagr": 0.191,
+    "sharpe": 0.82,
+    "max_dd": -0.341,
+    "months": 119,
+    "positive_years": "8/10",
+    "pass": true
+  },
+  "monte_carlo": {
+    "p_loss_1y": 0.252,
+    "p05_1y": -0.222,
+    "pass": false
+  },
+  "cross_asset_mid_bucket": {
+    "cagr": 0.26,
+    "sharpe": 1.08,
+    "max_dd": -0.384,
+    "months": 167,
+    "pass": true
+  },
+  "summary": {
+    "gate": "3/4",
+    "gate_ok": true,
+    "full_2013_2026": {
+      "cagr": 0.238,
+      "sharpe": 0.95,
+      "max_dd": -0.378,
+      "months": 167
+    },
+    "bucket_EW_full": {
+      "cagr": 0.137,
+      "sharpe": 0.64,
+      "max_dd": -0.593,
+      "months": 167
+    },
+    "excess_vs_bucket_EW_ann": 0.091,
+    "excess_t": 1.9,
+    "nifty50_price_oos": {
+      "cagr": 0.117,
+      "sharpe": 0.7,
+      "max_dd": -0.281,
+      "months": 83
+    },
+    "oos_multiple_of_nifty_cagr": 1.75,
+    "yearly_walk_forward": {
+      "2017": 0.613,
+      "2018": -0.223,
+      "2019": 0.169,
+      "2020": 0.284,
+      "2021": 1.302,
+      "2022": -0.216,
+      "2023": 0.378,
+      "2024": 0.114,
+      "2025": 0.014,
+      "2026": 0.066
+    }
+  }
+}
