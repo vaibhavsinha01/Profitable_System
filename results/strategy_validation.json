@@ -1,0 +1,118 @@
+{
+  "long_flat": {
+    "oos": {
+      "cagr": 0.056,
+      "sharpe": 0.346,
+      "max_dd": -0.536,
+      "days": 1065,
+      "param": 30,
+      "pass": false
+    },
+    "walk_forward": {
+      "cagr": 0.049,
+      "sharpe": 0.338,
+      "max_dd": -0.578,
+      "days": 1795,
+      "folds": 10,
+      "pos_folds": 0.5,
+      "pass": false
+    },
+    "monte_carlo": {
+      "p_loss_1y": 0.48,
+      "p05_1y": -0.575,
+      "median_1y": 0.026,
+      "pass": false
+    },
+    "cross_asset": {
+      "per_asset": {
+        "ETH": 1.11,
+        "SOL": 1.37,
+        "XRP": 0.46,
+        "BNB": 1.16
+      },
+      "hit_rate": 1.0,
+      "pass": true
+    },
+    "untouched_2014_2019_btc": {
+      "cagr": 1.344,
+      "sharpe": 1.836,
+      "max_dd": -0.61,
+      "days": 1932
+    },
+    "stress_tests_passed": "1/4",
+    "gate_3_of_4": false,
+    "deflated_sharpe_prob": 0.509,
+    "benchmark_btc_buyhold_oos": {
+      "cagr": 0.108,
+      "sharpe": 0.452,
+      "max_dd": -0.53,
+      "days": 1064
+    },
+    "benchmark_nifty_buyhold_oos": {
+      "cagr": 0.062,
+      "sharpe": 0.513,
+      "max_dd": -0.158,
+      "days": 724
+    },
+    "beats_2x_btc": false,
+    "beats_2x_nifty": false
+  },
+  "long_short": {
+    "oos": {
+      "cagr": -0.047,
+      "sharpe": 0.25,
+      "max_dd": -0.736,
+      "days": 1065,
+      "param": 30,
+      "pass": false
+    },
+    "walk_forward": {
+      "cagr": -0.068,
+      "sharpe": 0.219,
+      "max_dd": -0.813,
+      "days": 1795,
+      "folds": 10,
+      "pos_folds": 0.4,
+      "pass": false
+    },
+    "monte_carlo": {
+      "p_loss_1y": 0.562,
+      "p05_1y": -0.717,
+      "median_1y": -0.11,
+      "pass": false
+    },
+    "cross_asset": {
+      "per_asset": {
+        "ETH": 1.07,
+        "SOL": 1.11,
+        "XRP": -0.11,
+        "BNB": 0.84
+      },
+      "hit_rate": 0.75,
+      "pass": true
+    },
+    "untouched_2014_2019_btc": {
+      "cagr": 1.251,
+      "sharpe": 1.506,
+      "max_dd": -0.673,
+      "days": 1932
+    },
+    "stress_tests_passed": "1/4",
+    "gate_3_of_4": false,
+    "deflated_sharpe_prob": 0.444,
+    "benchmark_btc_buyhold_oos": {
+      "cagr": 0.108,
+      "sharpe": 0.452,
+      "max_dd": -0.53,
+      "days": 1064
+    },
+    "benchmark_nifty_buyhold_oos": {
+      "cagr": 0.062,
+      "sharpe": 0.513,
+      "max_dd": -0.158,
+      "days": 724
+    },
+    "beats_2x_btc": false,
+    "beats_2x_nifty": false
+  }
+}

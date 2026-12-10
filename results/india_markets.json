@@ -1,0 +1,105 @@
+{
+  "vrp_var_units": {
+    "share_of_months_implied>realised": 0.808,
+    "t_H1": 2.13,
+    "t_H2": 0.88
+  },
+  "short_straddle_weekly_ivhaircut0": {
+    "mean_pnl_pct_spot": 0.108,
+    "win_rate": 0.607,
+    "t_H1": 0.85,
+    "t_H2": 1.78,
+    "worst_pct_spot": -12.9,
+    "worst_date": "2008-10-20",
+    "sharpe_ann": 0.43,
+    "n": 919
+  },
+  "short_straddle_weekly_ivhaircut10": {
+    "mean_pnl_pct_spot": -0.109,
+    "win_rate": 0.558,
+    "t_H1": -1.6,
+    "t_H2": -0.79,
+    "worst_pct_spot": -13.53,
+    "worst_date": "2008-10-20",
+    "sharpe_ann": -0.43,
+    "n": 919
+  },
+  "short_straddle_weekly_ivhaircut20": {
+    "mean_pnl_pct_spot": -0.326,
+    "win_rate": 0.51,
+    "t_H1": -3.95,
+    "t_H2": -3.3,
+    "worst_pct_spot": -14.16,
+    "worst_date": "2008-10-20",
+    "sharpe_ann": -1.29,
+    "n": 919
+  },
+  "short_straddle_monthly_ivhaircut0": {
+    "mean_pnl_pct_spot": 0.237,
+    "win_rate": 0.592,
+    "t_H1": 0.61,
+    "t_H2": 0.92,
+    "worst_pct_spot": -21.75,
+    "worst_date": "2008-09-22",
+    "sharpe_ann": 0.21,
+    "n": 218
+  },
+  "short_straddle_monthly_ivhaircut10": {
+    "mean_pnl_pct_spot": -0.205,
+    "win_rate": 0.555,
+    "t_H1": -0.7,
+    "t_H2": -0.44,
+    "worst_pct_spot": -22.61,
+    "worst_date": "2008-09-22",
+    "sharpe_ann": -0.18,
+    "n": 218
+  },
+  "short_straddle_monthly_ivhaircut20": {
+    "mean_pnl_pct_spot": -0.647,
+    "win_rate": 0.528,
+    "t_H1": -1.92,
+    "t_H2": -1.79,
+    "worst_pct_spot": -23.47,
+    "worst_date": "2008-09-22",
+    "sharpe_ann": -0.58,
+    "n": 218
+  },
+  "momentum_oos": {
+    "lookback": 252,
+    "cagr": 0.314,
+    "sharpe": 1.223,
+    "max_dd": -0.422,
+    "days": 1962,
+    "excess_vs_EW_ann": 0.059,
+    "excess_t": 1.26,
+    "pass": true
+  },
+  "momentum_walk_forward": {
+    "cagr": 0.301,
+    "sharpe": 1.298,
+    "max_dd": -0.459,
+    "days": 3685,
+    "pos_folds": 0.93,
+    "pass": true
+  },
+  "momentum_monte_carlo": {
+    "p_loss_1y": 0.133,
+    "p05_1y": -0.152,
+    "pass": true
+  },
+  "momentum_cross_asset_midcap": {
+    "cagr": 0.425,
+    "sharpe": 1.688,
+    "max_dd": -0.45,
+    "days": 4407,
+    "excess_vs_EW_ann": 0.131,
+    "excess_t": 4.0,
+    "pass": true
+  },
+  "momentum_gate": {
+    "passed": "4/4",
+    "ok": true,
+    "nifty50_buyhold_oos_cagr": 0.117,
+    "beats_2x_nifty": true
+  }
+}

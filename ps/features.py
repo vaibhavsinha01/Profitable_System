@@ -1959,8 +1959,10 @@ def feature_engineer(df: pd.DataFrame) -> pd.DataFrame:
     df['ichimoku_a']=ich.ichimoku_a(); df['ichimoku_b']=ich.ichimoku_b()
 
     # ── PSAR ──────────────────────────────────────────────────────────────
-    ps=ta.trend.PSARIndicator(df['high'],df['low'],df['close'])
-    df['psar']=ps.psar(); df['psar_up']=ps.psar_up(); df['psar_down']=ps.psar_down()
+    # ta's PSAR mis-indexes under pandas>=3 with a DatetimeIndex -> run positionally
+    _hlc=df[['high','low','close']].reset_index(drop=True)
+    ps=ta.trend.PSARIndicator(_hlc['high'],_hlc['low'],_hlc['close'])
+    df['psar']=ps.psar().values; df['psar_up']=ps.psar_up().values; df['psar_down']=ps.psar_down().values
 
     # ── Aroon / Vortex / CCI / DPO ───────────────────────────────────────
     ar=ta.trend.AroonIndicator(df['high'],df['low'],25)
@@ -2123,7 +2125,8 @@ def feature_engineer(df: pd.DataFrame) -> pd.DataFrame:
     df.drop(columns=['Open','High','Low','Close'], inplace=True, errors='ignore')
 
     df = df.replace([np.inf, -np.inf], np.nan)
-    df = df.bfill().ffill()
+    # NOTE: was `bfill().ffill()` — bfill copies FUTURE values into gaps (lookahead). ffill only.
+    df = df.ffill()
     # Drop rows where > 40% features are NaN (warm-up period)
     df.dropna(thresh=int(len(df.columns)*0.60), inplace=True)
     df.reset_index(inplace=True)

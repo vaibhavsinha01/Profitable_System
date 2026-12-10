@@ -16,3 +16,20 @@ Price - Optimal for all trading
 Time - Latency should be very low - work on nautilus since it's code works on rust and there is no high latency
 
 My github link - https://www.github.com/vaibhavsinha01/
+For stress testing - https://www.github.com/vaibhavsinha01/MultiStrategyGenerator/ - read this for stress testing - specially the evaluator file 
+Statistical significance of indicator
+
+Current objective for 12-11-2026
+
+Do research on the best markets to trade - futures/options - forex/crypto/indian/us
+Restrictions - can trade using only 1 lakh of initial capital and later raised to more
+can't trade on any that require a slip a salary and require dual citizenship and remove any things that are hard to get
+
+
+
+Future work
+Identify market regimes - chop/trend/volatile to make money - only if they are profitable
+Execution system - how exactly are orders handled and what exactly happens to fake orders
+Risk management system /Trade management system/ Entry-Exit management system 
+
+These are the only things that needed to be done
