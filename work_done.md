@@ -198,3 +198,22 @@ data/          parquet cache (git-ignored)
 10. **Phone dashboard:** Telegram bot showing positions/P&L, with a halt button and live parameter changes.
 11. **Go live small** (₹25–50k) only after paper results match the backtest. Scale toward ₹1L and beyond as live performance confirms.
 12. **Crypto (later):** revisit only after a CA confirms the tax treatment. Use it as a 24×7 research venue for execution testing.
+
+### 2026-12-12 — summary
+1. **Papers:** 12 PDFs in `research/papers/` (8 more to download manually); `INDEX.md` maps each to a sleeve. `CLAUDE.md` (full plan) and `Master.md` (active strategy) written.
+2. **Broker:** Angel One SmartAPI adapter `ps/broker/angel.py` behind a broker-agnostic interface (`ps/broker/base.py`). Tested offline; live login pending `ANGEL_CLIENT_CODE / ANGEL_PIN / ANGEL_TOTP_SECRET` in `.env`. `.env` and `logs/` now git-ignored.
+3. **New free data:** NSE delivery % 2012–26 (`ps.data.nse_delivery`).
+4. **Data bug fixed:** EQ-only panel treated EQ→BE/BZ surveillance moves as delistings (14 of 18 "delistings" in the S1 book). `ps/panel.py` now values through series moves; entries EQ-only; true delistings at last price −10%.
+5. **Idea screen** (`experiments/09`, 35 tests, BH-FDR): no signal survives as a standalone long-only strategy after costs. Incremental over S1: delivery %, seasonality, RSI-pullback, MAX-lottery significant.
+6. **Regime filters** (`experiments/10`): 200d-average regime × momentum-vol scaling into gold is best; HMM barely helps, jump model hurts.
+7. **Strategy S1-B** (`experiments/11`): S1 + MAX21 lottery filter + overlay → **gate 4/4**, OOS 2020–26 CAGR 27.5% / Sharpe 1.22 / DD −23% (2.4× Nifty), walk-forward Sharpe 1.21, P(loss 1y) 13%, deflated Sharpe 0.994 over 77 trials. Pre-tax; gold's strong 2020–26 flatters the overlay.
+
+**Next:** finalise trade/execution/risk management for S1-B (Master.md §5–7), STCG-after-tax check, Angel login smoke test, then 2 months of paper trading.
+8. **Trade / risk / execution management** (`experiments/12`, daily simulator `ps/sim.py`): stops, trailing stops, take-profits, weekly opposite-signal exits and inverse-vol sizing all failed the adopt rule. Equal weight with monthly exits stays (19.7% CAGR / Sharpe 1.00 / DD −24% at N=20, all costs incl. brokerage). Paying 2× the spread costs 6.5%/yr, so execution focuses on spread: passive → mid → touch → cross inside NSE's 15:00–15:30 closing VWAP window.
+9. **Live system** `ps/live/` (signal → risk → OMS → execution) on the Angel adapter + `ps/broker/paper.py`. Paper by default; live needs `--live` and `LIVE_TRADING=yes`. Tested end to end in paper mode (offline quotes), OMS ghost-order handling tested with a fake broker, halt/resume tested. Strategy defined once in `ps/s1b.py`.
+10. **Nautilus** walk-forward backtest (`experiments/13`, 4-month windows, ₹1L cash account, integer shares): CAGR 21.1% vs Nifty 12.3%, Sharpe 1.29, max DD −25.1%, 22/30 windows positive. The first run exposed a stale-price sizing bug in the backtest strategy (fixed with the live runner's fresh-price + cash guards).
+11. **ETF bug fixed (new trial):** ETFs trade in the EQ series and were being ranked as stocks (HEALTHIETF appeared in a live plan). They are now excluded by ISIN prefix `INF…` (`ps.data.nse_etf_symbols`, 626 symbols across 2012–26, built from the first bhavcopy of each month; `ps/panel.py` drops them from `eq`). Re-run, with the deflated Sharpe now counting 111 trials (the earlier exp 11 run and exp 12 included):
+   - `experiments/11` S1-B: still **4/4**. OOS N=15 32.2% / Sharpe 1.29 / DD −22%; walk-forward 26.4% / 1.19 / −24%, 8/10 years up; P(loss) 14%; cross-bucket Sharpe 0.97; DSR 0.992.
+   - `experiments/13` Nautilus: 23.6% CAGR / Sharpe 1.38 / max DD −26.5% (Mar 2020); latest window Sep–Dec 2026 −15.2%.
+12. **Ring-fenced live mode:** `--live` needs `STRATEGY_CAPITAL`. The bot only sees its own OMS fills and `STRATEGY_CAPITAL` + sales − buys − estimated charges, never the rest of the Angel account. Tested with a fake account.
+13. **Capital and capacity:** below ₹25k the book is distorted (whole shares, fixed DP charges: ~12–15%/yr drag at ₹10k). Capacity is fine up to ~₹20L (93% of picks under 1% ADV), but only 25% of picks qualify at ₹1 Cr. Plan: paper → ₹10k plumbing → ₹25k → scale. Master.md rewritten in plain language.

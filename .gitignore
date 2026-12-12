@@ -3,3 +3,9 @@ results/cache/
 __pycache__/
 *.pyc
 ps/cache/
+
+.env
+logs/
+
+# downloaded papers: copyrighted, re-download via research/papers/INDEX.md
+research/papers/*.pdf

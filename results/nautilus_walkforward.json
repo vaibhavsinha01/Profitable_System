@@ -1,0 +1,320 @@
+{
+ "summary": {
+  "engine": "nautilus_trader 1.221.0",
+  "period": "2017-01-02 to 2026-12-10",
+  "start_equity": 100000,
+  "end_equity": 818630,
+  "cagr": 0.2357,
+  "sharpe_daily_ann": 1.38,
+  "max_dd": -0.2646,
+  "max_dd_date": "2020-03-23",
+  "nifty_cagr": 0.1233,
+  "windows_positive": "22/30",
+  "windows_beat_nifty": "17/30",
+  "fills": 1765,
+  "fees_total_inr": 368984,
+  "rebalances": 119
+ },
+ "windows": [
+  {
+   "window": "2017-01 to 2017-04",
+   "N": 10,
+   "return": 0.152,
+   "nifty": 0.1375,
+   "max_dd": -0.0476,
+   "sharpe_ann": 3.39,
+   "avg_exposure": 0.75,
+   "end_equity": 116234
+  },
+  {
+   "window": "2017-05 to 2017-08",
+   "N": 20,
+   "return": 0.1061,
+   "nifty": 0.066,
+   "max_dd": -0.0678,
+   "sharpe_ann": 1.86,
+   "avg_exposure": 0.95,
+   "end_equity": 128566
+  },
+  {
+   "window": "2017-09 to 2017-12",
+   "N": 20,
+   "return": 0.268,
+   "nifty": 0.0618,
+   "max_dd": -0.0612,
+   "sharpe_ann": 4.5,
+   "avg_exposure": 1.0,
+   "end_equity": 163022
+  },
+  {
+   "window": "2018-01 to 2018-04",
+   "N": 20,
+   "return": -0.0008,
+   "nifty": 0.0198,
+   "max_dd": -0.1053,
+   "sharpe_ann": 0.1,
+   "avg_exposure": 0.88,
+   "end_equity": 162897
+  },
+  {
+   "window": "2018-05 to 2018-08",
+   "N": 20,
+   "return": -0.1135,
+   "nifty": 0.0876,
+   "max_dd": -0.1737,
+   "sharpe_ann": -2.8,
+   "avg_exposure": 0.61,
+   "end_equity": 144404
+  },
+  {
+   "window": "2018-09 to 2018-12",
+   "N": 20,
+   "return": -0.0343,
+   "nifty": -0.07,
+   "max_dd": -0.0696,
+   "sharpe_ann": -1.08,
+   "avg_exposure": 0.48,
+   "end_equity": 139457
+  },
+  {
+   "window": "2019-01 to 2019-04",
+   "N": 20,
+   "return": 0.0003,
+   "nifty": 0.0815,
+   "max_dd": -0.0284,
+   "sharpe_ann": -0.25,
+   "avg_exposure": 0.5,
+   "end_equity": 139497
+  },
+  {
+   "window": "2019-05 to 2019-08",
+   "N": 15,
+   "return": 0.0263,
+   "nifty": -0.0617,
+   "max_dd": -0.047,
+   "sharpe_ann": 1.13,
+   "avg_exposure": 0.62,
+   "end_equity": 143173
+  },
+  {
+   "window": "2019-09 to 2019-12",
+   "N": 15,
+   "return": 0.0273,
+   "nifty": 0.1039,
+   "max_dd": -0.0283,
+   "sharpe_ann": 0.87,
+   "avg_exposure": 0.5,
+   "end_equity": 147074
+  },
+  {
+   "window": "2020-01 to 2020-04",
+   "N": 15,
+   "return": 0.0196,
+   "nifty": -0.1897,
+   "max_dd": -0.2646,
+   "sharpe_ann": 0.4,
+   "avg_exposure": 0.58,
+   "end_equity": 149957
+  },
+  {
+   "window": "2020-05 to 2020-08",
+   "N": 15,
+   "return": 0.1631,
+   "nifty": 0.1549,
+   "max_dd": -0.0489,
+   "sharpe_ann": 3.33,
+   "avg_exposure": 0.36,
+   "end_equity": 174422
+  },
+  {
+   "window": "2020-09 to 2020-12",
+   "N": 15,
+   "return": 0.1374,
+   "nifty": 0.2278,
+   "max_dd": -0.0744,
+   "sharpe_ann": 2.5,
+   "avg_exposure": 0.83,
+   "end_equity": 198388
+  },
+  {
+   "window": "2021-01 to 2021-04",
+   "N": 20,
+   "return": 0.5209,
+   "nifty": 0.0464,
+   "max_dd": -0.059,
+   "sharpe_ann": 6.35,
+   "avg_exposure": 0.97,
+   "end_equity": 301735
+  },
+  {
+   "window": "2021-05 to 2021-08",
+   "N": 20,
+   "return": 0.2388,
+   "nifty": 0.1709,
+   "max_dd": -0.1373,
+   "sharpe_ann": 2.66,
+   "avg_exposure": 0.97,
+   "end_equity": 373783
+  },
+  {
+   "window": "2021-09 to 2021-12",
+   "N": 20,
+   "return": 0.1877,
+   "nifty": 0.0129,
+   "max_dd": -0.0592,
+   "sharpe_ann": 2.98,
+   "avg_exposure": 0.86,
+   "end_equity": 443944
+  },
+  {
+   "window": "2022-01 to 2022-04",
+   "N": 20,
+   "return": -0.0337,
+   "nifty": -0.0145,
+   "max_dd": -0.167,
+   "sharpe_ann": -0.81,
+   "avg_exposure": 0.68,
+   "end_equity": 428995
+  },
+  {
+   "window": "2022-05 to 2022-08",
+   "N": 20,
+   "return": -0.0544,
+   "nifty": 0.0384,
+   "max_dd": -0.1367,
+   "sharpe_ann": -0.85,
+   "avg_exposure": 0.46,
+   "end_equity": 405640
+  },
+  {
+   "window": "2022-09 to 2022-12",
+   "N": 20,
+   "return": -0.063,
+   "nifty": 0.0195,
+   "max_dd": -0.1378,
+   "sharpe_ann": -1.0,
+   "avg_exposure": 0.86,
+   "end_equity": 380067
+  },
+  {
+   "window": "2023-01 to 2023-04",
+   "N": 20,
+   "return": 0.0941,
+   "nifty": -0.0022,
+   "max_dd": -0.0495,
+   "sharpe_ann": 1.88,
+   "avg_exposure": 0.75,
+   "end_equity": 415837
+  },
+  {
+   "window": "2023-05 to 2023-08",
+   "N": 15,
+   "return": 0.2339,
+   "nifty": 0.0658,
+   "max_dd": -0.0257,
+   "sharpe_ann": 4.79,
+   "avg_exposure": 0.99,
+   "end_equity": 513091
+  },
+  {
+   "window": "2023-09 to 2023-12",
+   "N": 20,
+   "return": 0.1238,
+   "nifty": 0.1287,
+   "max_dd": -0.0589,
+   "sharpe_ann": 1.86,
+   "avg_exposure": 1.0,
+   "end_equity": 576626
+  },
+  {
+   "window": "2024-01 to 2024-04",
+   "N": 20,
+   "return": 0.0383,
+   "nifty": 0.0402,
+   "max_dd": -0.1632,
+   "sharpe_ann": 0.62,
+   "avg_exposure": 0.98,
+   "end_equity": 598696
+  },
+  {
+   "window": "2024-05 to 2024-08",
+   "N": 15,
+   "return": 0.2034,
+   "nifty": 0.1164,
+   "max_dd": -0.0763,
+   "sharpe_ann": 3.1,
+   "avg_exposure": 0.82,
+   "end_equity": 720460
+  },
+  {
+   "window": "2024-09 to 2024-12",
+   "N": 15,
+   "return": 0.0775,
+   "nifty": -0.063,
+   "max_dd": -0.0674,
+   "sharpe_ann": 1.67,
+   "avg_exposure": 0.82,
+   "end_equity": 776324
+  },
+  {
+   "window": "2025-01 to 2025-04",
+   "N": 20,
+   "return": -0.0775,
+   "nifty": 0.0292,
+   "max_dd": -0.1559,
+   "sharpe_ann": -1.32,
+   "avg_exposure": 0.51,
+   "end_equity": 716120
+  },
+  {
+   "window": "2025-05 to 2025-08",
+   "N": 15,
+   "return": 0.0253,
+   "nifty": 0.0038,
+   "max_dd": -0.051,
+   "sharpe_ann": 0.92,
+   "avg_exposure": 0.53,
+   "end_equity": 734204
+  },
+  {
+   "window": "2025-09 to 2025-12",
+   "N": 10,
+   "return": 0.0157,
+   "nifty": 0.0697,
+   "max_dd": -0.1089,
+   "sharpe_ann": 0.19,
+   "avg_exposure": 0.95,
+   "end_equity": 745709
+  },
+  {
+   "window": "2026-01 to 2026-04",
+   "N": 15,
+   "return": 0.0861,
+   "nifty": -0.0816,
+   "max_dd": -0.1219,
+   "sharpe_ann": 1.23,
+   "avg_exposure": 0.5,
+   "end_equity": 809911
+  },
+  {
+   "window": "2026-05 to 2026-08",
+   "N": 15,
+   "return": 0.1914,
+   "nifty": 0.0035,
+   "max_dd": -0.0322,
+   "sharpe_ann": 3.57,
+   "avg_exposure": 0.82,
+   "end_equity": 964956
+  },
+  {
+   "window": "2026-09 to 2026-12",
+   "N": 15,
+   "return": -0.1516,
+   "nifty": 0.0782,
+   "max_dd": -0.2047,
+   "sharpe_ann": -3.19,
+   "avg_exposure": 0.83,
+   "end_equity": 818630
+  }
+ ]
+}
